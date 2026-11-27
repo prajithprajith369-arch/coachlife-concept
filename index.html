@@ -84,8 +84,9 @@ p{margin:0}
 .nav nav a{text-decoration:none;color:var(--fg-2);font-size:15px;font-weight:500}
 .nav nav a:hover{color:var(--fg)}
 .nav .act{display:flex;gap:16px;align-items:center}
+.btn.ghost.sm{min-height:40px;padding:4px 16px;font-size:14px}
 .nav .act .login{font-size:15px;font-weight:500;text-decoration:none;color:var(--fg-2)}
-@media (max-width:860px){.nav nav,.nav .act .login{display:none}.nav .act{margin-left:auto}}
+@media (max-width:860px){.nav nav,.nav .act .login,.nav .act .hdemo{display:none}.nav .act{margin-left:auto}}
 
 /* rig.ai-style texture: scanlines + faint RGB fringe over the whole page, giant logo-mark watermarks behind key sections */
 .scan{position:fixed;inset:0;z-index:-1;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 2px,rgba(0,0,0,.035) 2px 4px)}
@@ -103,8 +104,8 @@ p{margin:0}
 .pill{display:inline-flex;align-items:center;gap:10px;padding:6px 14px 6px 6px;border-radius:999px;background:var(--warm);border:1px solid var(--line);font-size:14px;color:var(--fg-2);text-decoration:none}
 .pill img{width:26px;height:26px;border-radius:50%;object-fit:cover;object-position:66% 18%;background:var(--peach)}
 .pill b{color:var(--fg);font-weight:600}
-.hero h1{font-size:clamp(46px,6.2vw,78px);line-height:1.02;letter-spacing:-.03em;max-width:13ch}
-.hero .lede{max-width:58ch;font-size:clamp(17.5px,1.6vw,20px)}
+.hero h1{font-size:clamp(50px,7.4vw,96px);line-height:1.02;letter-spacing:-.03em;max-width:13ch}
+.hero .lede{max-width:58ch;font-size:clamp(18px,1.7vw,21px)}
 .ctas{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center}
 .fine{font-size:14px;color:var(--fg-3);display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
 .fine span{display:inline-flex;align-items:center;gap:6px}
@@ -374,7 +375,8 @@ footer .wrap{display:flex!important;justify-content:space-between;gap:16px;flex-
       <a href="#faq">FAQ</a>
     </nav>
     <div class="act">
-      <a class="login" href="#pricing">Log in</a>
+      <a class="login" href="https://coachlife.ai/#/login" target="_blank" rel="noopener">Log in</a>
+      <a class="btn ghost sm hdemo" href="https://coachlife.ai/book-demo" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-right:8px"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Book a free demo</a>
       <a class="btn sm" href="#pricing">Get started<span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a>
     </div>
   </div>
@@ -384,7 +386,7 @@ footer .wrap{display:flex!important;justify-content:space-between;gap:16px;flex-
   <section class="hero">
     <svg class="wm" viewBox="6.5 6.5 17 16" fill="none" aria-hidden="true"><path d="M8.5 14.5c0-3.59 2.91-6.5 6.5-6.5s6.5 2.91 6.5 6.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="15" cy="19" r="2.7" fill="currentColor"/></svg>
     <div class="wrap">
-      <a class="pill" href="#founder"><img src="img/jack-podcast.webp" alt=""><span>Built by <b>Jack Graham</b>, PT since 2008</span></a>
+      <a class="pill" href="#founder"><img src="img/jack-podcast.webp" alt=""><span>Built by <b>Jack Graham</b>, PT for 16 years</span></a>
       <h1>Coach better. Earn more.</h1>
       <p class="lede">CoachLife runs the business behind your coaching: bookings, check-ins, session credits and leads. Its AI tells you who needs a message and what to ask next, in your voice. You make every call.</p>
       <div class="ctas">
@@ -412,7 +414,7 @@ footer .wrap{display:flex!important;justify-content:space-between;gap:16px;flex-
         <div class="window"><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div><img src="img/ui-today.webp" width="1600" height="1000" alt="CoachLife Today screen with today's sessions, a needs attention list, a month calendar and totals for clients, sessions, leads and check-ins"></div>
       </div>
       <div class="facts">
-        <div><b>2008</b><span>Coaching since</span></div>
+        <div><b>16 yrs</b><span>Coaching clients</span></div>
         <div><b>300+</b><span>Podcast episodes</span></div>
         <div><b>$52</b><span>Flat, any client count</span></div>
         <div><b>AUSactive</b><span>Registered trainer</span></div>
@@ -430,14 +432,14 @@ footer .wrap{display:flex!important;justify-content:space-between;gap:16px;flex-
         <a class="link" href="#demo">See how Jack runs his week<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </div>
       <div class="story-photo">
-        <span class="tag"><i></i>Coach since 2008, host of The True Form Podcast</span>
+        <span class="tag"><i></i>Coach for 16 years, host of The True Form Podcast</span>
         <img src="img/jack-podcast.webp" width="1051" height="1075" alt="Jack Graham at his podcast microphone" loading="lazy">
       </div>
     </div>
   </section>
 
     <div class="wrap gbar-wrap">
-    <a class="gbar" href="#guide">
+    <a class="gbar" href="https://coachlife.ai/ai-coaching-guide" target="_blank" rel="noopener">
       <span class="gbook" aria-hidden="true"><i class="gb-t">The <em>Human</em> Coach</i><img src="img/coach-cartoon.webp" alt=""></span>
       <span class="gtext"><b>Free guide: The Human Coach</b><span>How to use AI to become a better coach, without losing the personal touch.</span></span>
       <span class="btn sm">Get the guide<span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span></span>
@@ -454,6 +456,7 @@ footer .wrap{display:flex!important;justify-content:space-between;gap:16px;flex-
         <span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#0B0D10"/></svg></span>
         <span class="vmeta"><b>The Coaching Platform I Wish I Had as a New PT</b><span>11:45 · YouTube</span></span>
       </a>
+      <div class="ctas" style="margin-top:28px"><a class="btn" href="https://coachlife.ai/book-demo" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0B0D10" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-right:8px"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Book a free demo<span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a></div>
     </div>
   </section>
 
@@ -590,7 +593,7 @@ footer .wrap{display:flex!important;justify-content:space-between;gap:16px;flex-
           <p class="pfor">For coaches who want to start today</p>
           <p class="pprice"><b>$52</b><span>/ month</span></p>
           <p class="pbill">Billed monthly</p>
-          <a class="pbtn" href="#pricing">Start monthly</a>
+          <a class="pbtn" href="https://coachlife.ai/#/login" target="_blank" rel="noopener">Start monthly</a>
           <ul class="plist"><li><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l2.4 1.7 2.9-.2 1.1 2.7 2.6 1.4-.4 2.9 1.4 2.6-2 2.1-.2 2.9-2.8.8-1.7 2.4-2.8-.9-2.7 1.2-1.9-2.2-2.9-.4-.6-2.8-2.3-1.8.9-2.8-.9-2.8 2.3-1.8.6-2.8 2.9-.4L9.3 2z" fill="currentColor"/><path d="M8 12.3l2.7 2.7L16.2 9.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Unlimited clients, no per-client fees</li><li><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l2.4 1.7 2.9-.2 1.1 2.7 2.6 1.4-.4 2.9 1.4 2.6-2 2.1-.2 2.9-2.8.8-1.7 2.4-2.8-.9-2.7 1.2-1.9-2.2-2.9-.4-.6-2.8-2.3-1.8.9-2.8-.9-2.8 2.3-1.8.6-2.8 2.9-.4L9.3 2z" fill="currentColor"/><path d="M8 12.3l2.7 2.7L16.2 9.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Coach-first AI and session briefs</li><li><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l2.4 1.7 2.9-.2 1.1 2.7 2.6 1.4-.4 2.9 1.4 2.6-2 2.1-.2 2.9-2.8.8-1.7 2.4-2.8-.9-2.7 1.2-1.9-2.2-2.9-.4-.6-2.8-2.3-1.8.9-2.8-.9-2.8 2.3-1.8.6-2.8 2.9-.4L9.3 2z" fill="currentColor"/><path d="M8 12.3l2.7 2.7L16.2 9.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Self-serve bookings, classes and packs</li><li><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l2.4 1.7 2.9-.2 1.1 2.7 2.6 1.4-.4 2.9 1.4 2.6-2 2.1-.2 2.9-2.8.8-1.7 2.4-2.8-.9-2.7 1.2-1.9-2.2-2.9-.4-.6-2.8-2.3-1.8.9-2.8-.9-2.8 2.3-1.8.6-2.8 2.9-.4L9.3 2z" fill="currentColor"/><path d="M8 12.3l2.7 2.7L16.2 9.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Leads pipeline and lead forms</li><li><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l2.4 1.7 2.9-.2 1.1 2.7 2.6 1.4-.4 2.9 1.4 2.6-2 2.1-.2 2.9-2.8.8-1.7 2.4-2.8-.9-2.7 1.2-1.9-2.2-2.9-.4-.6-2.8-2.3-1.8.9-2.8-.9-2.8 2.3-1.8.6-2.8 2.9-.4L9.3 2z" fill="currentColor"/><path d="M8 12.3l2.7 2.7L16.2 9.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Program and nutrition builder</li><li><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l2.4 1.7 2.9-.2 1.1 2.7 2.6 1.4-.4 2.9 1.4 2.6-2 2.1-.2 2.9-2.8.8-1.7 2.4-2.8-.9-2.7 1.2-1.9-2.2-2.9-.4-.6-2.8-2.3-1.8.9-2.8-.9-2.8 2.3-1.8.6-2.8 2.9-.4L9.3 2z" fill="currentColor"/><path d="M8 12.3l2.7 2.7L16.2 9.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Monthly business report</li></ul>
         </article>
         <article class="pcard hot">
@@ -600,7 +603,7 @@ footer .wrap{display:flex!important;justify-content:space-between;gap:16px;flex-
           <p class="pfor">For coaches in it for the long run</p>
           <p class="pprice"><b>$43</b><span>/ month</span></p>
           <p class="pbill">Billed $520 yearly</p>
-          <a class="pbtn" href="#pricing">Start yearly</a>
+          <a class="pbtn" href="https://coachlife.ai/#/login" target="_blank" rel="noopener">Start yearly</a>
           <ul class="plist"><li><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l2.4 1.7 2.9-.2 1.1 2.7 2.6 1.4-.4 2.9 1.4 2.6-2 2.1-.2 2.9-2.8.8-1.7 2.4-2.8-.9-2.7 1.2-1.9-2.2-2.9-.4-.6-2.8-2.3-1.8.9-2.8-.9-2.8 2.3-1.8.6-2.8 2.9-.4L9.3 2z" fill="currentColor"/><path d="M8 12.3l2.7 2.7L16.2 9.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Everything in Monthly</li><li><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l2.4 1.7 2.9-.2 1.1 2.7 2.6 1.4-.4 2.9 1.4 2.6-2 2.1-.2 2.9-2.8.8-1.7 2.4-2.8-.9-2.7 1.2-1.9-2.2-2.9-.4-.6-2.8-2.3-1.8.9-2.8-.9-2.8 2.3-1.8.6-2.8 2.9-.4L9.3 2z" fill="currentColor"/><path d="M8 12.3l2.7 2.7L16.2 9.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>$104 back in your pocket each year</li><li><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l2.4 1.7 2.9-.2 1.1 2.7 2.6 1.4-.4 2.9 1.4 2.6-2 2.1-.2 2.9-2.8.8-1.7 2.4-2.8-.9-2.7 1.2-1.9-2.2-2.9-.4-.6-2.8-2.3-1.8.9-2.8-.9-2.8 2.3-1.8.6-2.8 2.9-.4L9.3 2z" fill="currentColor"/><path d="M8 12.3l2.7 2.7L16.2 9.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>One payment, no monthly invoices</li><li><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l2.4 1.7 2.9-.2 1.1 2.7 2.6 1.4-.4 2.9 1.4 2.6-2 2.1-.2 2.9-2.8.8-1.7 2.4-2.8-.9-2.7 1.2-1.9-2.2-2.9-.4-.6-2.8-2.3-1.8.9-2.8-.9-2.8 2.3-1.8.6-2.8 2.9-.4L9.3 2z" fill="currentColor"/><path d="M8 12.3l2.7 2.7L16.2 9.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Same features, same unlimited clients</li><li><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l2.4 1.7 2.9-.2 1.1 2.7 2.6 1.4-.4 2.9 1.4 2.6-2 2.1-.2 2.9-2.8.8-1.7 2.4-2.8-.9-2.7 1.2-1.9-2.2-2.9-.4-.6-2.8-2.3-1.8.9-2.8-.9-2.8 2.3-1.8.6-2.8 2.9-.4L9.3 2z" fill="currentColor"/><path d="M8 12.3l2.7 2.7L16.2 9.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Cancel anytime from your billing portal</li><li><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l2.4 1.7 2.9-.2 1.1 2.7 2.6 1.4-.4 2.9 1.4 2.6-2 2.1-.2 2.9-2.8.8-1.7 2.4-2.8-.9-2.7 1.2-1.9-2.2-2.9-.4-.6-2.8-2.3-1.8.9-2.8-.9-2.8 2.3-1.8.6-2.8 2.9-.4L9.3 2z" fill="currentColor"/><path d="M8 12.3l2.7 2.7L16.2 9.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Payments handled by Stripe</li></ul>
         </article>
       </div>
@@ -620,7 +623,7 @@ footer .wrap{display:flex!important;justify-content:space-between;gap:16px;flex-
             <li><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l2.4 1.7 2.9-.2 1.1 2.7 2.6 1.4-.4 2.9 1.4 2.6-2 2.1-.2 2.9-2.8.8-1.7 2.4-2.8-.9-2.7 1.2-1.9-2.2-2.9-.4-.6-2.8-2.3-1.8.9-2.8-.9-2.8 2.3-1.8.6-2.8 2.9-.4L9.3 2z" fill="currentColor"/><path d="M8 12.3l2.7 2.7L16.2 9.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>The lines it should never cross with a client</li>
             <li><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l2.4 1.7 2.9-.2 1.1 2.7 2.6 1.4-.4 2.9 1.4 2.6-2 2.1-.2 2.9-2.8.8-1.7 2.4-2.8-.9-2.7 1.2-1.9-2.2-2.9-.4-.6-2.8-2.3-1.8.9-2.8-.9-2.8 2.3-1.8.6-2.8 2.9-.4L9.3 2z" fill="currentColor"/><path d="M8 12.3l2.7 2.7L16.2 9.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Five things to try this week</li>
           </ul>
-          <div class="ctas"><a class="btn" style="background:#2DD4BF" href="#pricing">Get the free guide<span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a></div>
+          <div class="ctas"><a class="btn" style="background:#2DD4BF" href="https://coachlife.ai/ai-coaching-guide" target="_blank" rel="noopener">Get the free guide<span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a><a class="btn ghost" style="background:transparent;color:#EEF2F4;box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)" href="https://coachlife.ai/book-demo" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-right:8px"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Book a free demo</a></div>
         </div>
         <div class="gframe">
           <div class="book" role="img" aria-label="Cover of the free guide: The Human Coach, how to use AI to become a better coach, by Jack Graham, CoachLife">
@@ -629,7 +632,7 @@ footer .wrap{display:flex!important;justify-content:space-between;gap:16px;flex-
               <h3>The <span>Human</span> Coach</h3>
               <p class="csub">How to use AI to become a better coach, without losing the personal touch</p>
               <div class="cart"><span class="sun"></span><span class="spark"></span><img src="img/coach-cartoon.webp" alt=""></div>
-              <div class="cby"><b>Jack Graham</b><span>PT since 2008</span></div>
+              <div class="cby"><b>Jack Graham</b><span>PT for 16 years</span></div>
             </div>
           </div>
         </div>
@@ -662,11 +665,11 @@ footer .wrap{display:flex!important;justify-content:space-between;gap:16px;flex-
       <p>You bring the coaching. CoachLife brings the clarity.</p>
       <div class="ctas">
         <a class="btn" href="#pricing">Start coaching smarter<span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a>
-        <a class="btn ghost" href="#pricing">Book a free demo</a>
+        <a class="btn ghost" href="https://coachlife.ai/book-demo" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-right:8px"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Book a free demo</a>
       </div>
     </div>
     <footer>
-      <div class="wrap"><span>CoachLife · Built in Melbourne by a working coach</span><span>Made by <a href="https://www.jittersystem.com" target="_blank" rel="noopener">JitterSystem</a></span></div>
+      <div class="wrap"><span>CoachLife · Built in Melbourne by a working coach · <a href="https://coachlife.ai/features" target="_blank" rel="noopener">Features</a> · <a href="https://coachlife.ai/playbook" target="_blank" rel="noopener">Playbook</a> · <a href="https://coachlife.ai/terms" target="_blank" rel="noopener">Terms</a> · <a href="https://coachlife.ai/privacy" target="_blank" rel="noopener">Privacy</a></span><span>Made by <a href="https://www.jittersystem.com" target="_blank" rel="noopener">JitterSystem</a></span></div>
     </footer>
   </section>
 </main>
