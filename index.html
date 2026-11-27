@@ -157,7 +157,10 @@ p{margin:0}
 /* demo video: links out to YouTube (artifacts can't embed iframes) */
 .video{position:relative;display:block;width:min(940px,100%);margin-top:40px;border-radius:24px;overflow:hidden;text-decoration:none;color:#fff;box-shadow:0 40px 80px -36px rgba(60,20,5,.5);outline-offset:6px}
 .video::before{content:"";position:absolute;inset:0;border-radius:24px;padding:10px;background:linear-gradient(135deg,rgba(242,99,58,.9),rgba(245,181,98,.7) 50%,rgba(20,184,166,.8));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;z-index:2;pointer-events:none}
-.video img{width:100%;height:auto;transition:transform .5s ease}
+.video{border:0;padding:0;background:#0B0D10;font:inherit;cursor:pointer;aspect-ratio:16/9}
+.video img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video.on{cursor:default}.video.on::after{display:none}
 .video::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.65),transparent 45%)}
 .video:hover img{transform:scale(1.02)}
 .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;width:84px;height:84px;border-radius:50%;background:#2DD4BF;display:grid;place-items:center;box-shadow:0 0 0 10px rgba(45,212,191,.3),0 20px 40px -10px rgba(0,0,0,.5);transition:transform .25s ease}
@@ -474,11 +477,11 @@ footer .wrap{display:flex!important;justify-content:space-between;gap:16px;flex-
       <span class="label">Watch the demo</span>
       <h2 class="h2" style="margin-top:14px">How Jack uses CoachLife every day.</h2>
       <p class="lede" style="margin-top:18px">A look at how Jack runs his own coaching in CoachLife, from the first screen he opens in the morning to the clients he checks in on.</p>
-      <a class="video" href="https://www.youtube.com/watch?v=4A-UXgPPTRo" target="_blank" rel="noopener" aria-label="Watch The Coaching Platform I Wish I Had as a New PT on YouTube, 11 minutes 45 seconds">
+      <button class="video" type="button" data-yt="4A-UXgPPTRo" aria-label="Play The Coaching Platform I Wish I Had as a New PT, 11 minutes 45 seconds">
         <img src="img/demo-thumb.webp" width="1280" height="720" alt="" loading="lazy">
         <span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#0B0D10"/></svg></span>
-        <span class="vmeta"><b>The Coaching Platform I Wish I Had as a New PT</b><span>11:45 · YouTube</span></span>
-      </a>
+        <span class="vmeta"><b>The Coaching Platform I Wish I Had as a New PT</b><span>11:45</span></span>
+      </button>
       <div class="ctas" style="margin-top:28px"><a class="demo-btn" href="https://coachlife.ai/book-demo" target="_blank" rel="noopener"><span class="db-face"><img src="img/jack-podcast.webp" alt=""><i></i></span><span class="db-txt"><b>Book a free demo</b><small>15 min with Jack</small></span></a></div>
     </div>
   </section>
@@ -700,6 +703,14 @@ footer .wrap{display:flex!important;justify-content:space-between;gap:16px;flex-
 <script>
 (function(){
 
+  document.querySelectorAll('.video[data-yt]').forEach(function(v){v.addEventListener('click',function(){
+    if(v.classList.contains('on'))return;
+    var f=document.createElement('iframe');
+    f.src='https://www.youtube-nocookie.com/embed/'+v.dataset.yt+'?autoplay=1&rel=0&playsinline=1';
+    f.title=v.querySelector('.vmeta b').textContent;
+    f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;
+    v.replaceChildren(f);v.classList.add('on');v.removeAttribute('aria-label');
+  })});
   var chips=document.querySelectorAll('.chip');
   chips.forEach(function(c){c.addEventListener('click',function(){chips.forEach(function(o){o.classList.remove('on')});c.classList.add('on')})});
 })();
