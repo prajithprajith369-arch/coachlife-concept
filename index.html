@@ -354,8 +354,9 @@ mark.hl{color:inherit;background:linear-gradient(180deg,transparent 56%,rgba(45,
 .csub{font:500 9.5px/1.4 var(--sans);color:#5D5D63;margin-top:3px;max-width:22ch}
 .cart{position:relative;flex:1;margin:4px -14px 0 -24px;overflow:hidden}
 .sun{position:absolute;left:50%;top:14%;width:182px;height:182px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle at 40% 35%,#2DD4BF,#14B8A6 55%,#0F766E)}
-.spark{position:absolute;right:22px;top:12%;width:18px;height:18px;border-radius:50%;background:#F2633A;box-shadow:0 0 0 5px rgba(242,99,58,.18)}
-.cart img{position:absolute;left:50%;bottom:-46%;height:144%;width:auto;max-width:none;transform:translateX(-50%);filter:drop-shadow(0 6px 10px rgba(0,0,0,.18))}
+.spark{position:absolute;right:16px;top:4%;width:34px;height:auto;transform:rotate(8deg);filter:drop-shadow(0 3px 5px rgba(242,99,58,.3))}
+.sun::after{content:"";position:absolute;left:50%;top:50%;width:62%;height:62%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 40% 35%,#F78A62,#F2633A 60%,#D94E27)}
+.cart img:not(.spark){position:absolute;left:50%;bottom:-46%;height:144%;width:auto;max-width:none;transform:translateX(-50%);filter:drop-shadow(0 6px 10px rgba(0,0,0,.18))}
 .cby{position:relative;z-index:3;margin:0 -14px 0 -24px;padding:9px 14px 10px 24px;background:var(--ink);color:#F6F1E8;display:flex;justify-content:space-between;align-items:baseline}
 .cby b{font:600 10.5px var(--sans);letter-spacing:.16em;text-transform:uppercase}
 .cby span{font:500 9px var(--sans);color:#2DD4BF}
@@ -657,7 +658,7 @@ footer .wrap{display:flex!important;justify-content:space-between;gap:16px;flex-
               <div class="ctop"><span class="cbrand"><svg width="14" height="14" viewBox="0 0 30 30" fill="none" aria-hidden="true"><rect width="30" height="30" rx="8" fill="#14b8a6"/><path d="M8.5 14.5c0-3.59 2.91-6.5 6.5-6.5s6.5 2.91 6.5 6.5" stroke="white" stroke-width="2.4" stroke-linecap="round"/><circle cx="15" cy="19" r="2.7" fill="white"/><path d="M11.8 19h6.4" stroke="#0f766e" stroke-width="1.5" stroke-linecap="round"/></svg>CoachLife</span><span class="cfree">Free guide</span></div>
               <h3>The <span>Human</span> Coach</h3>
               <p class="csub">How to use AI to become a better coach, without losing the personal touch</p>
-              <div class="cart"><span class="sun"></span><span class="spark"></span><img src="img/coach-cartoon.webp" alt=""></div>
+              <div class="cart"><span class="sun"></span><img class="spark" src="img/robot-head.webp" width="160" height="160" alt=""><img src="img/coach-cartoon.webp" alt=""></div>
               <div class="cby"><b>Jack Graham</b><span>PT for 16 years</span></div>
             </div>
           </div>
