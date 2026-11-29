@@ -23,6 +23,7 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-snap-type:y mandatory;background:var(--cream)}
 body{font-family:Nunito,system-ui,sans-serif;color:var(--ink);background:var(--cream);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+#scene{background-color:#efe2c8;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .3 0 0 0 0 .18 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),radial-gradient(120% 90% at 50% 100%,#f8eedb,#e6d3b0)}
 a{color:inherit}
 img{display:block;max-width:100%}
 
@@ -32,9 +33,8 @@ img{display:block;max-width:100%}
 /* fixed scene */
 #scene{position:fixed;inset:0;overflow:hidden;pointer-events:none}
 #scene .live{pointer-events:auto}
-#splats{position:absolute;inset:0;width:100%;height:100%}
-.glow{position:absolute;left:50%;bottom:-20vh;width:140vw;height:80vh;transform:translateX(-50%);
-  background:radial-gradient(closest-side,rgba(255,236,190,.95),rgba(255,236,190,0));}
+.glow{position:absolute;left:50%;bottom:-24vh;width:130vw;height:80vh;transform:translateX(-50%);
+  background:radial-gradient(closest-side,rgba(255,248,230,.85),rgba(255,248,230,0));}
 
 /* header */
 header{position:fixed;top:0;left:0;right:0;height:var(--headerH);display:flex;align-items:center;justify-content:space-between;
@@ -62,8 +62,9 @@ header{position:fixed;top:0;left:0;right:0;height:var(--headerH);display:flex;al
 .ttl .k{font:800 11px Nunito,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:var(--gold-d);margin-bottom:6px}
 .ttl h2{font-family:Fraunces,serif;font-variation-settings:"SOFT" 100;font-weight:800;color:var(--burgundy);
   font-size:clamp(24px,min(3.6vw,5.2vh),46px);line-height:1.02;letter-spacing:-.01em;max-width:900px}
-.ttl .brush{display:inline-block;margin-top:8px;font:italic 600 clamp(13px,1.5vw,17px) Fraunces,serif;color:#fff8ea;background:var(--burgundy);
-  padding:5px 16px 6px;border-radius:3px 14px 4px 12px;transform:rotate(-1.2deg);box-shadow:3px 3px 0 var(--gold)}
+.ttl .brush{display:inline-block;margin-top:10px;font:italic 600 clamp(13px,1.5vw,17px) Fraunces,serif;color:var(--burgundy);
+  padding:7px 22px 8px;transform:rotate(-1.4deg);filter:drop-shadow(0 2px 2px rgba(80,50,20,.25));
+  background:#fbf3e1 var(--grain);clip-path:var(--torn)}
 
 /* stage + book */
 #stage{position:absolute;left:0;right:0;bottom:0;top:0;perspective:1500px;perspective-origin:50% 0%}
@@ -71,7 +72,7 @@ header{position:fixed;top:0;left:0;right:0;height:var(--headerH);display:flex;al
   width:calc(var(--pageW)*2);height:var(--pageH);margin-left:calc(var(--pageW)*-1);
   transform-style:preserve-3d;transform-origin:50% 100%}
 .shadow{position:absolute;left:-6%;right:-6%;bottom:-7%;height:30%;background:radial-gradient(closest-side,rgba(70,20,30,.35),rgba(70,20,30,0));transform:translateZ(-2px)}
-.board{position:absolute;top:-10px;bottom:-14px;width:calc(50% + 12px);background:var(--burgundy);border-radius:6px;
+.board{position:absolute;top:-10px;bottom:-14px;width:calc(50% + 12px);background:var(--burgundy) var(--grain);border-radius:6px;
   box-shadow:inset 0 0 0 3px var(--wine),inset 0 0 0 6px rgba(201,162,74,.6)}
 .board.r{right:-12px;border-radius:2px 8px 8px 2px}
 .board.l{left:-12px;border-radius:8px 2px 2px 8px;opacity:0}
@@ -80,8 +81,8 @@ header{position:fixed;top:0;left:0;right:0;height:var(--headerH);display:flex;al
 .stack.l{left:0;border-radius:3px 0 0 3px;opacity:0}
 #pages{position:absolute;inset:0;perspective:2400px}
 .leaf{position:absolute;left:50%;top:0;width:50%;height:100%;transform-origin:0 50%;transform-style:preserve-3d;will-change:transform}
-.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;background:var(--paper);
-  background-image:radial-gradient(120% 80% at 50% 40%,rgba(255,255,255,.7),rgba(255,255,255,0) 70%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .32 0 0 0 0 .2 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;background:#fbf4e4;
+  background-image:var(--fibres),radial-gradient(120% 80% at 50% 40%,rgba(255,255,255,.55),rgba(255,255,255,0) 70%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .32 0 0 0 0 .2 0 0 0 .13 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");}
 .face.front{border-radius:0 6px 6px 0}
 .face.back{transform:rotateY(180deg);border-radius:6px 0 0 6px}
 .face.front::before,.face.back::before{content:"";position:absolute;top:0;bottom:0;width:16%;pointer-events:none;z-index:5}
@@ -148,7 +149,7 @@ header{position:fixed;top:0;left:0;right:0;height:var(--headerH);display:flex;al
 .center{text-align:center;align-items:center}
 
 /* cover */
-.cover{background:var(--burgundy)!important;background-image:radial-gradient(90% 70% at 40% 30%,#93203f,#6a1129 70%,#4e0c1c)!important;color:#fff3d6;border-radius:2px 10px 10px 2px!important}
+.cover{background:var(--burgundy)!important;background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(0,0,0,.06) 0 1px,transparent 1px 3px),var(--grain),radial-gradient(90% 70% at 40% 30%,#93203f,#6a1129 70%,#4e0c1c)!important;color:#fff3d6;border-radius:2px 10px 10px 2px!important}
 .cover::before{background:linear-gradient(90deg,rgba(0,0,0,.35),rgba(0,0,0,0) 60%)!important;width:9%!important}
 .cover .frame{position:absolute;inset:calc(var(--u)*4.5);border:2px solid var(--gold);border-radius:6px;box-shadow:inset 0 0 0 5px var(--burgundy),inset 0 0 0 6.5px var(--gold)}
 .cover .corner{position:absolute;width:calc(var(--u)*14);height:calc(var(--u)*14);color:var(--gold)}
@@ -171,7 +172,9 @@ header{position:fixed;top:0;left:0;right:0;height:var(--headerH);display:flex;al
 /* popups */
 #pops{position:absolute;left:0;bottom:100%;width:100%;height:var(--popH);transform-origin:50% 100%;transform:rotateX(calc(var(--tilt)*-1));transform-style:preserve-3d;pointer-events:none}
 .pop{position:absolute;bottom:0;transform-origin:50% 100%;will-change:transform,opacity;opacity:0;visibility:hidden}
-.pop svg{display:block;width:auto;height:100%;overflow:visible;filter:drop-shadow(0 4px 3px rgba(59,29,36,.28))}
+.pop svg{display:block;width:auto;height:100%;overflow:visible;filter:drop-shadow(1px 5px 3px rgba(70,40,20,.3))}
+.pop::after{content:"";position:absolute;left:12%;right:12%;bottom:-4px;height:7px;background:linear-gradient(#f3e6c9,#d8c49c);border-radius:1px;box-shadow:0 1px 2px rgba(70,40,20,.25)}
+.pop.float::after{display:none}
 .pop.float svg{animation:bob 3.2s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(-8%) rotate(4deg)}}
 
@@ -230,8 +233,7 @@ header{position:fixed;top:0;left:0;right:0;height:var(--headerH);display:flex;al
 <nav id="toc" aria-label="Chapters"><h4>Table of contents</h4></nav>
 
 <div id="scene" aria-hidden="false">
-  <svg id="splats" aria-hidden="true"></svg>
-  <div class="glow"></div>
+    <div class="glow"></div>
   <div id="titles"></div>
   <div id="stage">
     <div id="book">
@@ -459,23 +461,59 @@ for (let i = 0; i < N; i++) {
 document.querySelectorAll('[data-art]').forEach(el => el.innerHTML = ART[el.dataset.art]);
 $('#yr').textContent = new Date().getFullYear();
 
-/* paint splatters, like ink flicked across the table */
-(function splats(){
-  const s = $('#splats'); let seed = 7;
+/* handmade paper: fibres, torn strips, deckled page edges */
+(function paper(){
+  let seed = 11;
   const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-  const cols = ['#7a1530', '#c9a24a', '#c9b8e6', '#b3203a', '#ecd38f'];
-  let out = '';
-  const blob = (cx, cy, spread, n, col) => {
-    for (let i = 0; i < n; i++) {
-      const a = rnd() * Math.PI * 2, r = Math.pow(rnd(), 1.8) * spread;
-      const size = (1 - r / spread) * 1.4 + rnd() * .9 + .15;
-      out += `<circle cx="${(cx + Math.cos(a) * r).toFixed(1)}%" cy="${(cy + Math.sin(a) * r * 1.6).toFixed(1)}%" r="${(size * 3.2).toFixed(1)}" fill="${col}" opacity="${(.25 + rnd() * .45).toFixed(2)}"/>`;
+  const enc = svg => `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
+  // loose fibres for the pages
+  let f = '';
+  for (let i = 0; i < 46; i++) {
+    const x = rnd() * 400, y = rnd() * 400, a = rnd() * 6.28, l = 6 + rnd() * 18;
+    const x2 = x + Math.cos(a) * l, y2 = y + Math.sin(a) * l, cx = (x + x2) / 2 + (rnd() - .5) * 10, cy = (y + y2) / 2 + (rnd() - .5) * 10;
+    f += `<path d="M${x.toFixed(1)} ${y.toFixed(1)}Q${cx.toFixed(1)} ${cy.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}" stroke="${rnd() < .7 ? '#b89a6a' : '#c97a86'}" stroke-width="${(.4 + rnd() * .5).toFixed(2)}" fill="none" opacity="${(.25 + rnd() * .35).toFixed(2)}"/>`;
+  }
+  for (let i = 0; i < 30; i++) f += `<circle cx="${(rnd() * 400).toFixed(1)}" cy="${(rnd() * 400).toFixed(1)}" r="${(.4 + rnd() * .9).toFixed(2)}" fill="#a88a5c" opacity="${(.2 + rnd() * .3).toFixed(2)}"/>`;
+  const R = document.documentElement.style;
+  R.setProperty('--fibres', enc(`<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400">${f}</svg>`));
+  R.setProperty('--grain', enc(`<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200"><filter id="g"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 .3 0 0 0 0 .2 0 0 0 0 .1 0 0 0 .12 0"/></filter><rect width="100%" height="100%" filter="url(#g)"/></svg>`));
+  // torn paper strip outline
+  const pts = [];
+  for (let x = 0; x <= 100; x += 2.5) pts.push(`${x}% ${(rnd() * 9).toFixed(1)}%`);
+  pts.push(`100% 50%`);
+  for (let x = 100; x >= 0; x -= 2.5) pts.push(`${x}% ${(100 - rnd() * 9).toFixed(1)}%`);
+  pts.push(`0% 50%`);
+  R.setProperty('--torn', `polygon(${pts.join(',')})`);
+  // deckled outer edge on every page (not the cover)
+  const deckle = side => {
+    const p = [];
+    const j = () => (rnd() * .9).toFixed(2);
+    if (side === 'r') {
+      p.push('0% 0%');
+      for (let y = 0; y <= 100; y += 1.6) p.push(`${(100 - j()).toFixed(2)}% ${y}%`);
+      p.push('0% 100%');
+    } else {
+      p.push('100% 0%', '100% 100%');
+      for (let y = 100; y >= 0; y -= 1.6) p.push(`${j()}% ${y}%`);
     }
+    return `polygon(${p.join(',')})`;
   };
-  blob(3, 22, 12, 60, cols[0]); blob(97, 30, 10, 50, cols[1]); blob(2, 70, 9, 40, cols[2]);
-  blob(98, 78, 12, 55, cols[0]); blob(10, 8, 6, 25, cols[1]); blob(88, 12, 6, 25, cols[2]);
-  s.innerHTML = out;
+  document.querySelectorAll('.face.front:not(.cover)').forEach(el => el.style.clipPath = deckle('r'));
+  document.querySelectorAll('.face.back').forEach(el => el.style.clipPath = deckle('l'));
 })();
+
+/* cut paper look for every drawing: a thin white cut edge plus paper grain */
+document.body.insertAdjacentHTML('afterbegin', `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<filter id="cut" x="-8%" y="-8%" width="116%" height="116%" color-interpolation-filters="sRGB">
+<feMorphology in="SourceAlpha" operator="dilate" radius="1.4" result="d"/><feFlood flood-color="#fffaf0"/><feComposite in2="d" operator="in" result="edge"/>
+<feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 .25 0 0 0 0 .16 0 0 0 0 .08 0 0 0 .28 0"/><feComposite in2="SourceGraphic" operator="in" result="tex"/>
+<feMerge><feMergeNode in="edge"/><feMergeNode in="SourceGraphic"/><feMergeNode in="tex"/></feMerge></filter></defs></svg>`);
+document.querySelectorAll('.pop svg').forEach(sv => {
+  const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+  g.setAttribute('filter', 'url(#cut)');
+  while (sv.firstChild) g.appendChild(sv.firstChild);
+  sv.appendChild(g);
+});
 
 /* ============ LAYOUT ============ */
 let L = {};
